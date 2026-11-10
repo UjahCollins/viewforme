@@ -24,6 +24,16 @@ import TermsAndConditions from "./pages/TermsAndConditions.jsx";
 import RefundPolicy from "./pages/RefundPolicy.jsx";
 import CookiesPolicy from "./pages/CookiesPolicy.jsx";
 
+import BookingSuccess from "./pages/BookingSuccess.jsx";
+import BookingCancel from "./pages/BookingCancel.jsx";
+
+// NEW: Property Assistance quotation and payment pages
+import PropertyAssistance from "./pages/PropertyAssistance.jsx";
+import PropertyAssistanceQuote from "./pages/PropertyAssistanceQuote.jsx";
+import PropertyAssistancePaymentSuccess from "./pages/PropertyAssistancePaymentSuccess.jsx";
+import PropertyAssistancePaymentCancel from "./pages/PropertyAssistancePaymentCancel.jsx";
+
+
 import AdminLayout from "./layouts/AdminLayout.jsx";
 import Dashboard from "./pages/admin/Dashboard.jsx";
 import AdminLogin from "./pages/admin/AdminLogin.jsx";
@@ -40,8 +50,8 @@ import Payments from "./pages/admin/Payments.jsx";
 import EnquiryDetails from "./pages/admin/EnquiryDetails.jsx";
 import Enquiries from "./pages/admin/Enquiries.jsx";
 import Settings from "./pages/admin/Settings.jsx";
-import BookingSuccess from "./pages/BookingSuccess.jsx";
-import BookingCancel from "./pages/BookingCancel.jsx";
+import PropertyAssistanceRequests from "./pages/admin/PropertyAssistanceRequests.jsx";
+import PropertyAssistanceDetails from "./pages/admin/PropertyAssistanceDetails.jsx";
 
 function App() {
   // Wake up the hosted Render backend when the website loads
@@ -90,6 +100,28 @@ function App() {
             <Route
               path="/booking/cancel"
               element={<BookingCancel />}
+            />
+
+            {/* PROPERTY ASSISTANCE QUOTATION ROUTES */}
+
+            <Route
+                path="/property-assistance"
+                element={<PropertyAssistance />}
+            />
+
+            <Route
+              path="/quote/pay/:token"
+              element={<PropertyAssistanceQuote />}
+            />
+
+            <Route
+              path="/quote/payment-success"
+              element={<PropertyAssistancePaymentSuccess />}
+            />
+
+            <Route
+              path="/quote/payment-cancel"
+              element={<PropertyAssistancePaymentCancel />}
             />
 
             <Route path="/about" element={<About />} />
@@ -153,6 +185,15 @@ function App() {
               <Route
                 path="bookings"
                 element={<Bookings />}
+              />
+              <Route
+                path="property-assistance"
+                element={<PropertyAssistanceRequests />}
+              />
+
+              <Route
+                path="property-assistance/:id"
+                element={<PropertyAssistanceDetails />}
               />
 
               <Route

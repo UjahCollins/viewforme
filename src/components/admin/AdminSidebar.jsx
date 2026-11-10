@@ -13,6 +13,7 @@ import {
   LogOut,
   LogIn,
   X,
+  HousePlus,
 } from "lucide-react";
 
 const menuItems = [
@@ -25,6 +26,11 @@ const menuItems = [
     label: "Bookings",
     path: "/admin/bookings",
     icon: CalendarCheck,
+  },
+  {
+    label: "Property Assistance",
+    path: "/admin/property-assistance",
+    icon: HousePlus,
   },
   {
     label: "Viewers",
